@@ -75,3 +75,7 @@ All notable changes to this project will be documented here.
 - Items can no longer be placed by hand into the Planter's output slots
 - Clicking a progress bar to view recipes no longer crashes the game when JEI isn't installed
 - Fixed planters stalling when output is full
+
+## [3.0.0.7+neoforge-mc26.2] - 2026-12-08
+### Fixed
+- Fixed Croptopia tea and coffee drops
