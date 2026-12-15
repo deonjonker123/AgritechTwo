@@ -6,6 +6,7 @@ import com.misterd.agritechtwo.datamap.ATDataMaps;
 import com.misterd.agritechtwo.gui.custom.PlanterBlockMenu;
 import com.misterd.agritechtwo.item.ATItems;
 import com.misterd.agritechtwo.item.custom.ClocheItem;
+import com.misterd.agritechtwo.util.PosMenuProvider;
 import com.misterd.agritechtwo.util.RegistryHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,13 +20,11 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -42,7 +41,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
@@ -165,7 +163,7 @@ public class PlanterBlock extends BaseEntityBlock {
                     level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
                     new ItemStack(ATItems.CLOCHE.get())
             ));
-            level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.5F, 1.2F);
+            SoundEvents.GLASS.breakSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 0.5F, 1.2F));
         }
         return InteractionResult.SUCCESS;
     }
@@ -180,7 +178,7 @@ public class PlanterBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(CLOCHED, true), 3);
             if (!player.getAbilities().instabuild) heldItem.shrink(1);
-            level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            SoundEvents.GLASS.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
         }
         return InteractionResult.SUCCESS;
     }
@@ -227,7 +225,7 @@ public class PlanterBlock extends BaseEntityBlock {
             tx.commit();
         }
         if (!player.getAbilities().instabuild) heldItem.shrink(1);
-        level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+        SoundEvents.GRAVEL.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         level.sendBlockUpdated(pos, state, state, 2);
         planter.setChanged();
         return InteractionResult.SUCCESS;
@@ -335,10 +333,11 @@ public class PlanterBlock extends BaseEntityBlock {
     }
 
     private void openGui(Player player, PlanterBlockEntity planter, BlockPos pos) {
-        player.openMenu(new SimpleMenuProvider(
+        player.openMenu(new PosMenuProvider(
                 (id, playerInv, playerEntity) -> new PlanterBlockMenu(id, playerInv, planter),
-                Component.translatable("container.agritechtwo.planter")
-        ), pos);
+                Component.translatable("container.agritechtwo.planter"),
+                pos
+        ));
     }
 
     @Override

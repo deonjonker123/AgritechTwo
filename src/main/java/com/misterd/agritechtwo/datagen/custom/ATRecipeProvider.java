@@ -2,20 +2,13 @@ package com.misterd.agritechtwo.datagen.custom;
 
 import com.misterd.agritechtwo.block.ATBlocks;
 import com.misterd.agritechtwo.item.ATItems;
-import com.misterd.agritechtwo.recipe.CropRecipe;
-import com.misterd.agritechtwo.recipe.DropEntry;
 import com.misterd.agritechtwo.recipe.DurabilityShapelessRecipe;
-import com.misterd.agritechtwo.recipe.TreeRecipe;
-import com.misterd.agritechtwo.util.ATTags;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -23,7 +16,6 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -34,9 +26,7 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.conditions.NotCondition;
 
-import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 public class ATRecipeProvider extends RecipeProvider {
     private final BootstrapContext<Recipe<?>> recipeContext;
@@ -415,7 +405,7 @@ public class ATRecipeProvider extends RecipeProvider {
 
         shaped(RecipeCategory.MISC, ATItems.CLOCHE.get(), 4)
                 .pattern("III").pattern("IPI").pattern("III")
-                .define('P', Tags.Items.GLASS_BLOCKS)
+                .define('P', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                 .save(noEvolved);
@@ -479,73 +469,73 @@ public class ATRecipeProvider extends RecipeProvider {
 
         shaped(RecipeCategory.MISC, ATBlocks.ACACIA_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.ACACIA_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.ACACIA_SLAB)
+                .define('P', Items.ACACIA_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.ACACIA_SLAB)
                 .unlockedBy("has_acacia_planks", has(Items.ACACIA_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.BAMBOO_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.BAMBOO_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.BAMBOO_SLAB)
+                .define('P', Items.BAMBOO_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.BAMBOO_SLAB)
                 .unlockedBy("has_bamboo_planks", has(Items.BAMBOO_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.BIRCH_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.BIRCH_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.BIRCH_SLAB)
+                .define('P', Items.BIRCH_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.BIRCH_SLAB)
                 .unlockedBy("has_birch_planks", has(Items.BIRCH_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.CHERRY_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.CHERRY_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.CHERRY_SLAB)
+                .define('P', Items.CHERRY_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.CHERRY_SLAB)
                 .unlockedBy("has_cherry_planks", has(Items.CHERRY_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.CRIMSON_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.CRIMSON_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.CRIMSON_SLAB)
+                .define('P', Items.CRIMSON_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.CRIMSON_SLAB)
                 .unlockedBy("has_crimson_planks", has(Items.CRIMSON_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.DARK_OAK_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.DARK_OAK_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.DARK_OAK_SLAB)
+                .define('P', Items.DARK_OAK_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.DARK_OAK_SLAB)
                 .unlockedBy("has_dark_oak_planks", has(Items.DARK_OAK_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.JUNGLE_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.JUNGLE_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.JUNGLE_SLAB)
+                .define('P', Items.JUNGLE_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.JUNGLE_SLAB)
                 .unlockedBy("has_jungle_planks", has(Items.JUNGLE_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.MANGROVE_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.MANGROVE_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.MANGROVE_SLAB)
+                .define('P', Items.MANGROVE_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.MANGROVE_SLAB)
                 .unlockedBy("has_mangrove_planks", has(Items.MANGROVE_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.OAK_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.OAK_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.OAK_SLAB)
+                .define('P', Items.OAK_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.OAK_SLAB)
                 .unlockedBy("has_oak_planks", has(Items.OAK_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.OAK_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', ItemTags.PLANKS).define('C', Tags.Items.CHESTS).define('S', ItemTags.WOODEN_SLABS)
+                .define('P', ItemTags.PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', ItemTags.WOODEN_SLABS)
                 .unlockedBy("has_oak_log", has(Items.OAK_LOG))
                 .save(output, "agritechtwo:zzz_oak_crate_from_any_wood");
 
         shaped(RecipeCategory.MISC, ATBlocks.PALE_OAK_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.PALE_OAK_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.PALE_OAK_SLAB)
+                .define('P', Items.PALE_OAK_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.PALE_OAK_SLAB)
                 .unlockedBy("has_pale_oak_planks", has(Items.PALE_OAK_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.POPLAR_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.POPLAR_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.POPLAR_SLAB)
+                .define('P', Items.POPLAR_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.POPLAR_SLAB)
                 .unlockedBy("has_poplar_planks", has(Items.POPLAR_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.SPRUCE_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.SPRUCE_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.SPRUCE_SLAB)
+                .define('P', Items.SPRUCE_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.SPRUCE_SLAB)
                 .unlockedBy("has_spruce_planks", has(Items.SPRUCE_PLANKS)).save(output);
 
         shaped(RecipeCategory.MISC, ATBlocks.WARPED_CRATE.get())
                 .pattern("P P").pattern("PCP").pattern("PSP")
-                .define('P', Items.WARPED_PLANKS).define('C', Tags.Items.CHESTS).define('S', Items.WARPED_SLAB)
+                .define('P', Items.WARPED_PLANKS).define('C', Tags.BlockItems.CHESTS.item()).define('S', Items.WARPED_SLAB)
                 .unlockedBy("has_warped_planks", has(Items.WARPED_PLANKS)).save(output);
 
         saveTillingRecipe("dirt_to_farmland", Items.DIRT, Items.FARMLAND, noEvolved);

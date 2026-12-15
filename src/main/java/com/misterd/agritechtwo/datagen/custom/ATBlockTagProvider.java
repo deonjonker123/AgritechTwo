@@ -1,8 +1,8 @@
 package com.misterd.agritechtwo.datagen.custom;
 
-import com.misterd.agritechtwo.AgritechTwo;
 import com.misterd.agritechtwo.block.ATBlocks;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -13,11 +13,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class ATBlockTagProvider extends BlockTagsProvider {
     public ATBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, AgritechTwo.MODID);
+        super(output, lookupProvider);
     }
 
     private static ResourceKey<Block> key(Block block) {
-        return block.builtInRegistryHolder().key();
+        return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
     }
 
     @Override

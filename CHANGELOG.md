@@ -83,3 +83,6 @@ All notable changes to this project will be documented here.
 ## [4.0.0.4+neoforge-mc26.3] - 2026-11-24
 ### Fixed
 - Fixed Croptopia tea and coffee drops
+
+## [5.0.0.0+neoforge-mc26.3] - 2026-12-15
+- Port to 26.4

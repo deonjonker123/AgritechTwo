@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -19,7 +19,7 @@ public class ATMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<RaisedBedBlockMenu>> RAISED_BED_BLOCK_MENU = registerMenuType("raised_bed_block_menu", RaisedBedBlockMenu::new);
     public static final DeferredHolder<MenuType<?>, MenuType<CrateBlockMenu>> CRATE_BLOCK_MENU = registerMenuType("crate_block_menu", CrateBlockMenu::new);
 
-    private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(String name, IContainerFactory<T> factory) {
+    private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(String name, ExtendedMenuSupplier<T> factory) {
         return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
     }
 

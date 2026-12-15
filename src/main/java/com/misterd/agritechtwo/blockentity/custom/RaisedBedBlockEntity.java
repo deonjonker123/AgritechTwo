@@ -2,7 +2,6 @@ package com.misterd.agritechtwo.blockentity.custom;
 
 import com.misterd.agritechtwo.AgritechTwo;
 import com.misterd.agritechtwo.Config;
-import com.misterd.agritechtwo.block.custom.PlanterBlock;
 import com.misterd.agritechtwo.blockentity.ATBlockEntities;
 import com.misterd.agritechtwo.datamap.ATDataMaps;
 import com.misterd.agritechtwo.gui.custom.RaisedBedBlockMenu;
@@ -13,10 +12,9 @@ import com.misterd.agritechtwo.recipe.ATRecipeTypes;
 import com.misterd.agritechtwo.recipe.CropRecipe;
 import com.misterd.agritechtwo.recipe.DropEntry;
 import com.misterd.agritechtwo.recipe.TreeRecipe;
-import com.misterd.agritechtwo.util.ATTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -409,7 +407,7 @@ public class RaisedBedBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

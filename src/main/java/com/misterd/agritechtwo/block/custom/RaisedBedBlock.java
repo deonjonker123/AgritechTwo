@@ -4,6 +4,7 @@ import com.misterd.agritechtwo.blockentity.ATBlockEntities;
 import com.misterd.agritechtwo.blockentity.custom.RaisedBedBlockEntity;
 import com.misterd.agritechtwo.datamap.ATDataMaps;
 import com.misterd.agritechtwo.gui.custom.RaisedBedBlockMenu;
+import com.misterd.agritechtwo.util.PosMenuProvider;
 import com.misterd.agritechtwo.util.RegistryHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -180,7 +180,7 @@ public class RaisedBedBlock extends BaseEntityBlock {
             tx.commit();
         }
         if (!player.getAbilities().instabuild) heldItem.shrink(1);
-        level.playSound(null, pos, SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+        SoundEvents.GRAVEL.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.8F));
         level.sendBlockUpdated(pos, state, state, 2);
         planter.setChanged();
         return InteractionResult.SUCCESS;
@@ -288,10 +288,11 @@ public class RaisedBedBlock extends BaseEntityBlock {
     }
 
     private void openGui(Player player, RaisedBedBlockEntity planter, BlockPos pos) {
-        player.openMenu(new SimpleMenuProvider(
+        player.openMenu(new PosMenuProvider(
                 (id, playerInv, playerEntity) -> new RaisedBedBlockMenu(id, playerInv, planter),
-                Component.translatable("container.agritechtwo.raised_bed")
-        ), pos);
+                Component.translatable("container.agritechtwo.raised_bed"),
+                pos
+        ));
     }
 
     @Override

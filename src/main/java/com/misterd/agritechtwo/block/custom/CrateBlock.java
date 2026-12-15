@@ -2,6 +2,8 @@ package com.misterd.agritechtwo.block.custom;
 
 import com.misterd.agritechtwo.blockentity.ATBlockEntities;
 import com.misterd.agritechtwo.blockentity.custom.CrateBlockEntity;
+import com.misterd.agritechtwo.gui.custom.CrateBlockMenu;
+import com.misterd.agritechtwo.util.PosMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -76,10 +78,11 @@ public class CrateBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof CrateBlockEntity basket)) return InteractionResult.FAIL;
-        player.openMenu(new SimpleMenuProvider(
-                (id, playerInv, playerEntity) -> basket.createMenu(id, playerInv, playerEntity),
-                Component.translatable("container.agritechtwo.crate")
-        ), pos);
+        player.openMenu(new PosMenuProvider(
+                (id, playerInv, playerEntity) -> new CrateBlockMenu(id, playerInv, basket),
+                Component.translatable("container.agritechtwo.crate"),
+                pos
+        ));
         return InteractionResult.SUCCESS_SERVER;
     }
 

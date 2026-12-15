@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ATModelProvider extends ModelProvider {
     public ATModelProvider(PackOutput output) {
-        super(output, AgritechTwo.MODID);
+        super(output);
     }
 
     private static final PropertyDispatch<VariantMutator> ROTATION_HORIZONTAL_FACING =

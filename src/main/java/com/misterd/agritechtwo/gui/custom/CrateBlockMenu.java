@@ -119,12 +119,12 @@ public class CrateBlockMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inv) {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 142 + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 142 + row * 18, Slot.Section.INVENTORY));
     }
 
     private void addPlayerHotbar(Inventory inv) {
         for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inv, col, 8 + col * 18, 200));
+            addSlot(new Slot(inv, col, 8 + col * 18, 200, Slot.Section.HOTBAR));
     }
 
     private static class CrateSlot extends Slot {
@@ -132,7 +132,7 @@ public class CrateBlockMenu extends AbstractContainerMenu {
         private final int index;
 
         public CrateSlot(CrateBlockEntity be, int index, int x, int y) {
-            super(new SimpleContainer(be.inventory.size()), index, x, y);
+            super(new SimpleContainer(be.inventory.size()), index, x, y, Section.CONTAINER);
             this.be = be;
             this.index = index;
         }
