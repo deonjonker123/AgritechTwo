@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "agritechevolved:light_blue_terracotta_planter_from_dye"
+        "recipe": "agritechtwo:light_gray_terracotta_planter_from_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -35,7 +35,7 @@
   ],
   "rewards": {
     "recipes": [
-      "agritechevolved:light_blue_terracotta_planter_from_dye"
+      "agritechtwo:light_gray_terracotta_planter_from_dye"
     ]
   }
 }

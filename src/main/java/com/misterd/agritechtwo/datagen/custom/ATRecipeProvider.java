@@ -137,7 +137,7 @@ public class ATRecipeProvider extends RecipeProvider {
                 .define('P', ItemTags.PLANKS)
                 .define('H', Items.HOPPER)
                 .unlockedBy("has_oak_log", has(Items.OAK_LOG))
-                .save(noEvolved, "agritechevolved:zzz_basic_planter_from_any_wood");
+                .save(noEvolved, "agritechtwo:zzz_basic_planter_from_any_wood");
 
         shaped(RecipeCategory.MISC, ATBlocks.SPRUCE_PLANTER.get())
                 .pattern("PHP")
@@ -303,97 +303,97 @@ public class ATRecipeProvider extends RecipeProvider {
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.BLACK_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:black_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:black_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.BLUE_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.BLUE_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:blue_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:blue_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.BROWN_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.BROWN_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:brown_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:brown_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.CYAN_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.CYAN_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:cyan_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:cyan_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.GRAY_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.GRAY_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:gray_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:gray_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.GREEN_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.GREEN_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:green_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:green_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.LIGHT_BLUE_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.LIGHT_BLUE_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:light_blue_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:light_blue_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.LIGHT_GRAY_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.LIGHT_GRAY_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:light_gray_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:light_gray_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.LIME_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.LIME_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:lime_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:lime_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.MAGENTA_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.MAGENTA_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:magenta_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:magenta_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.ORANGE_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.ORANGE_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:orange_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:orange_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.PINK_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.PINK_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:pink_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:pink_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.PURPLE_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.PURPLE_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:purple_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:purple_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.RED_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.RED_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:red_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:red_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.WHITE_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.WHITE_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:white_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:white_terracotta_planter_from_dye");
 
         shapeless(RecipeCategory.MISC, ATBlocks.YELLOW_TERRACOTTA_PLANTER.get())
                 .requires(ATBlocks.TERRACOTTA_PLANTER.get())
                 .requires(Items.YELLOW_DYE)
                 .unlockedBy("has_terracotta_planter", has(ATBlocks.TERRACOTTA_PLANTER.get()))
-                .save(noEvolved, "agritechevolved:yellow_terracotta_planter_from_dye");
+                .save(noEvolved, "agritechtwo:yellow_terracotta_planter_from_dye");
 
         shaped(RecipeCategory.MISC, ATItems.CLOCHE.get(), 4)
                 .pattern("III").pattern("IPI").pattern("III")

@@ -22,7 +22,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "agritechevolved:yellow_terracotta_planter_from_dye"
+        "recipe": "agritechtwo:green_terracotta_planter_from_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -35,7 +35,7 @@
   ],
   "rewards": {
     "recipes": [
-      "agritechevolved:yellow_terracotta_planter_from_dye"
+      "agritechtwo:green_terracotta_planter_from_dye"
     ]
   }
 }
