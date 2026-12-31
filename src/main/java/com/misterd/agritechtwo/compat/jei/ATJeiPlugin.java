@@ -240,6 +240,8 @@ public class ATJeiPlugin implements IModPlugin {
         try {
             server.getRecipeManager().getRecipes().forEach(holder -> {
                 try {
+                    if (holder.value() instanceof CropRecipe crop && crop.isDisabled()) return;
+                    if (holder.value() instanceof TreeRecipe tree && tree.isDisabled()) return;
                     if (planter) {
                         List<PlanterRecipe> pl = castPlanterList(recipes);
                         if (holder.value().getType() == ATRecipeTypes.CROP_TYPE.get()) {
