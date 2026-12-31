@@ -2,24 +2,24 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "biomesoplenty"
+      "modid": "biomeswevegone"
     }
   ],
   "type": "agritechtwo:crop",
   "drops": [
     {
       "chance": 1.0,
-      "item": "biomesoplenty:pink_hibicus",
+      "item": "biomeswevegone:pale_pumpkin",
       "max": 1,
       "min": 1
     }
   ],
   "seed": {
-    "item": "biomesoplenty:pink_hibicus"
+    "item": "biomeswevegone:pale_pumpkin_seeds"
   },
   "soils": [
     {
-      "tag": "agritechtwo:tree_soils"
+      "tag": "agritechtwo:farmland_soils"
     }
   ]
 }
