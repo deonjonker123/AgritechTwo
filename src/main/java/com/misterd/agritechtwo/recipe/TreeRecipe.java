@@ -8,27 +8,45 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 
 public class TreeRecipe implements Recipe<SingleRecipeInput> {
 
-    private final Ingredient sapling;
+    private final @Nullable Ingredient sapling;
     private final List<Ingredient> soils;
     private final List<DropEntry> drops;
 
-    public TreeRecipe(Ingredient sapling, List<Ingredient> soils, List<DropEntry> drops) {
+    public TreeRecipe(@Nullable Ingredient sapling, List<Ingredient> soils, List<DropEntry> drops) {
         this.sapling = sapling;
         this.soils = soils;
         this.drops = drops;
     }
 
-    public Ingredient getSapling() { return sapling; }
+    public static TreeRecipe disabled() {
+        return new TreeRecipe(null, List.of(), List.of());
+    }
+
+    private static TreeRecipe fromNetwork(Optional<Ingredient> sapling, List<Ingredient> soils, List<DropEntry> drops) {
+        return new TreeRecipe(sapling.orElse(null), soils, drops);
+    }
+
+    public boolean isDisabled() {
+        return sapling == null;
+    }
+
+    public @Nullable Ingredient getSapling() { return sapling; }
     public List<Ingredient> getSoils() { return soils; }
     public List<DropEntry> getDrops() { return drops; }
 
+    private Optional<Ingredient> getOptionalSapling() {
+        return Optional.ofNullable(sapling);
+    }
+
     public boolean matchesSapling(ItemStack stack) {
-        return sapling.test(stack);
+        return sapling != null && sapling.test(stack);
     }
 
     public boolean matchesSoil(ItemStack stack) {
@@ -40,7 +58,7 @@ public class TreeRecipe implements Recipe<SingleRecipeInput> {
 
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
-        return sapling.test(input.item());
+        return matchesSapling(input.item());
     }
 
     @Override
@@ -60,7 +78,7 @@ public class TreeRecipe implements Recipe<SingleRecipeInput> {
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.create(sapling);
+        return sapling == null ? PlacementInfo.NOT_PLACEABLE : PlacementInfo.create(sapling);
     }
 
     @Override
@@ -84,10 +102,12 @@ public class TreeRecipe implements Recipe<SingleRecipeInput> {
             DropEntry.CODEC.listOf().fieldOf("drops").forGetter(TreeRecipe::getDrops)
     ).apply(instance, TreeRecipe::new));
 
+    public static final MapCodec<TreeRecipe> LENIENT_CODEC = LenientRecipeCodec.wrap(CODEC, TreeRecipe::disabled);
+
     public static final StreamCodec<RegistryFriendlyByteBuf, TreeRecipe> STREAM_CODEC = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC, TreeRecipe::getSapling,
+            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC, TreeRecipe::getOptionalSapling,
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), TreeRecipe::getSoils,
             DropEntry.STREAM_CODEC.apply(ByteBufCodecs.list()), TreeRecipe::getDrops,
-            TreeRecipe::new
+            TreeRecipe::fromNetwork
     );
 }
